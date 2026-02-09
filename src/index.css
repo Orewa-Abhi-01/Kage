@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+*::selection {
+  background-color: #83f105;
+  color: #ffffff;
+}
+
+.vdodiv {
+  clip-path: circle(var(--clip) at 50% 50%);
+}
+
+@font-face {
+  font-family: "FontOne";
+  src: url("/fonts/JAPAN RAMEN.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+  font-size: larger;
+}
+
+@font-face {
+  font-family: "FontTwo";
+  src: url("/fonts/NinjaKageDemo-Regular.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FontThree";
+  src: url("/fonts/NinjaKageDemo-Rough.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontFour";
+  src: url("/fonts/Scarfire-Regular.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontFive";
+  src: url("/fonts/Scarfire-Textured.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontSix";
+  src: url("/fonts/Sukajan Brush Demo.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontSeven";
+  src: url("/fonts/Midorima-PersonalUse-Regular.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontEight";
+  src: url("/fonts/RedRock.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontNine";
+  src: url("/fonts/Romanzo.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontTen";
+  src: url("/fonts/Romanzo.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontEleven";
+  src: url("/fonts/Heath Notted Font.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "FontTwelve";
+  src: url("/fonts/Hoshiko Satsuki.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+.main[theme="dark"] {
+  background-color: #000;
+  color: #fff;
+}
+
+body[theme="light"] {
+  background-color: #fff;
+  color: #000;
+}
+
+.title {
+  background: linear-gradient(90deg, #ff0000, #000000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+
+  transform: rotateX(20deg) rotateY(-10deg);
+  transform-style: preserve-3d;
+
+  /* depth */
+  text-shadow:
+    0px 3px 1px rgba(0,0,0,0.5),
+    0px 6px 2px rgba(0,0,0,0.4),
+    0px 9px 3px rgba(0,0,0,0.3);
+
+
+    position: relative;
+    display: inline-block;
+}
+
+
+.perspective-800 {
+  perspective: 800px;
+}
+
+
+/* big streak */
+.title::before,
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 10px;
+  background:  linear-gradient(90deg, #a21414, #000000);
+  border-radius: 50%;
+  text-shadow:
+    0px 3px 1px rgba(0,0,0,0.5),
+    0px 6px 2px rgba(0,0,0,0.4),
+    0px 9px 3px rgba(0,0,0,0.3);
+  animation: bloodDrip 2.5s infinite ease-in-out;
+}
+
+.title::before {
+  left: 25%;
+  top:65%;
+  height: 22px;
+  animation-delay: 0s;
+}
+
+.title::after {
+  top:57%;
+  right: 45%;
+  height: 28px;
+  animation-delay: 0.8s;
+}
+
+@keyframes bloodDrip {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(20px); opacity: 0.9; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
+
+
+
+img{
+  rotate: 270deg;
+  /* height: 350px; */
+}
+
+
+
+
+.dust-wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.dust {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 90%;
+  height: 30%;
+
+  /* cinematic dusty-blood tone */
+  background:
+    radial-gradient(circle at 50% 130%,
+      rgba(140, 60, 20, 0.65) 0%,
+      rgba(90, 35, 12, 0.45) 25%,
+      rgba(60, 25, 10, 0.25) 45%,
+      transparent 70%
+    );
+
+  transform: translateX(-50%) scale(0.25);
+  opacity: 0;
+
+  filter:
+    blur(10px)
+    contrast(120%)
+    saturate(110%);
+
+  pointer-events: none;
+  mix-blend-mode: screen; /* 🔥 MAGIC */
+}
+.dust {
+  filter: blur(12px) contrast(130%) saturate(125%);
+}
+
+
+.herologo{
+  filter:blur(0.5px) contrast(130%) saturate(125%);
+}
+
+
+.marquee{
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 10s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+
+.bg{
+  transform: rotate(90);
+}
+
+.vdodiv {
+  --clip: 100%;
+  clip-path: circle(var(--clip) at 50% 50%);
+}
+
+
+
+.second,
+.thrd {
+  transform: none !important;
+  will-change: auto;
+}
+
+/* Mesmerizing Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(1deg); }
+  50% { transform: translateY(-20px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(220, 38, 38, 0.8), 0 0 40px rgba(220, 38, 38, 0.6);
+    filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(220, 38, 38, 1), 0 0 60px rgba(220, 38, 38, 0.8);
+    filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.8));
+  }
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0px) translateX(0px) scale(1); }
+  33% { transform: translateY(-20px) translateX(10px) scale(1.1); }
+  66% { transform: translateY(-10px) translateX(-5px) scale(0.9); }
+  100% { transform: translateY(0px) translateX(0px) scale(1); }
+}
+
+@keyframes fog-drift {
+  0% { transform: translateX(-10%) translateY(0%) scale(1); }
+  25% { transform: translateX(5%) translateY(-5%) scale(1.05); }
+  50% { transform: translateX(10%) translateY(0%) scale(1.1); }
+  75% { transform: translateX(-5%) translateY(5%) scale(1.05); }
+  100% { transform: translateX(-10%) translateY(0%) scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Utility Classes */
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-particle-float { animation: particle-float 4s ease-in-out infinite; }
+.animate-fog-drift { animation: fog-drift 20s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+
+/* Enhanced Scroll Effects */
+.scroll-reveal-element {
+  will-change: transform, opacity;
+}
+
+/* Performance Optimizations */
+.mesmerizing-logo,
+.atmospheric-effect,
+.parallax-layer {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .animate-float { animation-duration: 4s; }
+  .animate-glow-pulse { animation-duration: 2s; }
+  .animate-fog-drift { animation-duration: 15s; }
+}
+
+/* Custom Cursor Effects */
+.cursor-glow {
+  cursor: none;
+}
+
+/* .cursor-glow::after {
+  content: '';
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.8) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  animation: cursor-pulse 2s ease-in-out infinite;
+} */
+
+@keyframes cursor-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.5); }
+}
